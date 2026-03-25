@@ -43,16 +43,32 @@ int main(int argc, char **argv)
   lidar_center_cloud->reserve(4);
   lidarDetectPtr->detect_lidar(cloud_input, lidar_center_cloud);
 
+
+
   // 对 QR 和 LiDAR 检测到的圆心进行排序
   PointCloud<PointXYZ>::Ptr qr_centers(new PointCloud<PointXYZ>);
   PointCloud<PointXYZ>::Ptr lidar_centers(new PointCloud<PointXYZ>);
   sortPatternCenters(qr_center_cloud, qr_centers, "camera");
   sortPatternCenters(lidar_center_cloud, lidar_centers, "lidar");
 
+  
+
+  // --- GATORMATIX 90-DEGREE ROLL FIX ---
+  // Shift the LiDAR indices to account for the physical sideways mount
+  pcl::PointCloud<pcl::PointXYZ> temp_lidar = *lidar_centers;
+  int shift = 3; // change to 3 if this is upside-down
+  for(int i = 0; i < 4; i++) {
+      lidar_centers->points[i] = temp_lidar.points[(i + shift) % 4];
+  }
+  
+
+
+
   // 计算外参
   Eigen::Matrix4f transformation;
   pcl::registration::TransformationEstimationSVD<pcl::PointXYZ, pcl::PointXYZ> svd;
   svd.estimateRigidTransformation(*lidar_centers, *qr_centers, transformation);
+
 
   // 将 LiDAR 点云转换到 QR 码坐标系
   pcl::PointCloud<pcl::PointXYZ>::Ptr aligned_lidar_centers(new pcl::PointCloud<pcl::PointXYZ>);

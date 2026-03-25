@@ -1,15 +1,15 @@
 fast_calib:
   ros__parameters:
     # Camera intrinsics  
-    # mid360
-    fx: 522.123514287681
-    fy: 522.275153384482
-    cx: 773.466430504725
-    cy: 534.053165700174
-    k1: 0.00324949759262203
-    k2: -0.0171040538369167
-    p1: 0.000669657443377146
-    p2: -0.000350205468789575
+    # ov9782 (custom for Gatormatix on 3/10/26)
+    fx: 910.73645
+    fy: 907.97468
+    cx: 659.26925
+    cy: 389.64584
+    k1: 0.032280
+    k2: -0.038993
+    p1: 0.000814
+    p2: -0.000489
 
     # avia
     # fx: 1215.31801774424
@@ -31,26 +31,36 @@ fast_calib:
     # p1: -0.000731746350601389
     # p2: -0.000201478932371979
 
-    # Calibration target parameters
-    marker_size: 0.20 # ArUco marker size (our test data uses 0.16m; adjust to match your marker size)
-    delta_width_qr_center: 0.55 # Half the distance between the centers of two markers in the horizontal direction 
-    delta_height_qr_center: 0.35 # Half the distance between the centers of two markers in the vertical direction
-    delta_width_circles: 0.5 # Distance between the centers of two circles in the horizontal direction
-    delta_height_circles: 0.4 # Distance between the centers of two circles in the vertical direction
-    circle_radius: 0.12 # Radius of the circle 
+    # Calibration target parameters (custom for Gatormatix on 3/10/26)
+    marker_size: 0.135 # ArUco marker size (our test data uses 0.16m; adjust to match your marker size)
+    delta_width_qr_center: 0.345 # Half the distance between the centers of two markers in the horizontal direction 
+    delta_height_qr_center: 0.195 # Half the distance between the centers of two markers in the vertical direction
+    delta_width_circles: 0.225 # Distance between the centers of two circles in the horizontal direction
+    delta_height_circles: 0.225 # Distance between the centers of two circles in the vertical direction
+    circle_radius: 0.09 # Radius of the circle 
 
     # Distance filter
-    x_min: 1.5
-    x_max: 3.0
-    y_min: -1.5
-    y_max: 2.0
-    z_min: -0.5 # avia and mid360: -0.5 ouster: -0.8
-    z_max: 2.0
+    # scene 1 (straight on)
+    x_min: -0.5
+    x_max: 0.6
+    y_min: -0.6
+    y_max: 0.6
+    z_min: 1.65
+    z_max: 1.85
 
-    # Input
-    lidar_topic: "/livox/lidar" # /ouster/points /livox/lidar
-    bag_path: "/modify/path/FAST-Calib-ROS2/calib_data/mid360_11"
-    image_path: "/modify/path/FAST-Calib-ROS2/calib_data/mid360_11/11.png"
+    # scene 2 (right of image)
+    # x_min: -0.6
+    # x_max: 0.5
+    # y_min: -0.8
+    # y_max: 0.5
+    # z_min: 1.9
+    # z_max: 2.15
 
-    # Output
-    output_path: "/modify/path/FAST-Calib-ROS2/output"
+
+    # Input (Also custom to the docker container)
+    lidar_topic: "/unilidar/cloud" # /ouster/points /livox/lidar
+    bag_path: "/workspace/calib_data/snapshot_bag"
+    image_path: "/workspace/calib_data/snapshot_image.png"
+
+    # Output (This too)
+    output_path: "/workspace/calib_data/output"

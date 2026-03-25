@@ -150,7 +150,7 @@ public:
       }
     }
 
-    std::vector<int> boardIds{1, 2, 4, 3}; // IDs order as explained above
+    std::vector<int> boardIds{1, 2, 3, 4}; // IDs order as explained above
     cv::Ptr<cv::aruco::Board> board =
         cv::aruco::Board::create(boardCorners, dictionary_, boardIds);
 
